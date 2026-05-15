@@ -8,7 +8,6 @@ export const apiUrlInterceptor = (
 ): Observable<HttpEvent<unknown>> => {
   request = request.clone({
     url: `${environment.baseURL}/${request.url}`,
-    headers: request.headers.set('Authorization', `Bearer 123`),
   });
   return next(request);
 };

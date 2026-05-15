@@ -26,6 +26,9 @@
       <div class="home">
         <a [routerLink]="['']"><-Додому</a>
       </div>
+      <button class="logout" (click)="handleLogout()" aria-label="Вийти" title="Вийти">
+        <tr-logout-icon/>
+      </button>
       <div class="color-picker-wrapper">
         <input
           #inputColor

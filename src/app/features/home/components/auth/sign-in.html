@@ -1,0 +1,36 @@
+<div class="wrapper">
+  <div class="card">
+    <h1>Вхід</h1>
+    <form (submit)="handleSubmit($event)">
+      <label for="email">Email</label>
+      <input id="email" type="email" [formField]="authForm.email" autocomplete="email"/>
+
+      <label for="password">Пароль</label>
+      <div class="input_wrap">
+        <input
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          [formField]="authForm.password"
+          [class.input_error]="authError()"
+          (input)="clearAuthError()"
+        />
+        <button
+          type="button"
+          class="eye"
+          [attr.aria-label]="showPassword() ? 'Сховати пароль' : 'Показати пароль'"
+          (click)="showPassword.set(!showPassword())"
+        >
+          <tr-eye-icon [open]="showPassword()"/>
+        </button>
+      </div>
+      @if (authError()) {
+        <p class="error_hint">{{ authError() }}</p>
+      }
+
+      <button type="submit" [disabled]="disabled()">
+        {{ submitting() ? 'Вхід...' : 'Увійти' }}
+      </button>
+    </form>
+    <p>Немає акаунту? <a routerLink="/signup">Зареєструватися</a></p>
+  </div>
+</div>

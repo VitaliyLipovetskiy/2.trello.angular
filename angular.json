@@ -82,7 +82,10 @@
               "buildTarget": "2.trello.angular:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "allowedHosts": ["4200.springboot.pp.ua"]
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",

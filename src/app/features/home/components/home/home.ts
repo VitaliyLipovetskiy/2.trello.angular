@@ -12,10 +12,12 @@ import { BoardService } from '@app/features/home/services/board.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs';
 import { ConfirmService } from '@app/shared/services/confirm.service';
+import { LogoutIcon } from '@app/shared/components';
+import { AuthService } from '@app/features/home/services/auth.service';
 
 @Component({
   selector: 'tr-home',
-  imports: [RouterLink, BoardCreate],
+  imports: [RouterLink, BoardCreate, LogoutIcon],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,6 +27,7 @@ export class Home implements OnInit {
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly boardService = inject(BoardService);
   private readonly confirmService = inject(ConfirmService);
+  private readonly authService = inject(AuthService);
   readonly boards = this.boardService.boards;
   boardModal = signal(false);
 
@@ -53,4 +56,8 @@ export class Home implements OnInit {
         .subscribe();
     }
   }
+
+  handleLogout = (): void => {
+    this.authService.logout();
+  };
 }
