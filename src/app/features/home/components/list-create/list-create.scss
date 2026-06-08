@@ -10,6 +10,13 @@
   margin: 5px;
   border-radius: 16px;
 
+  @include onMobile {
+    width: 100%;
+    max-width: 100%;
+    margin: 5px 0;
+    box-sizing: border-box;
+  }
+
   .list-new {
     display: flex;
     flex-direction: column;
@@ -87,6 +94,11 @@
     border: $glass-border;
     border-radius: 16px;
     transition: all 0.3s ease;
+
+    @include onMobile {
+      min-width: unset;
+      width: 100%;
+    }
 
     &:hover {
       background: rgba(255, 255, 255, 0.15);

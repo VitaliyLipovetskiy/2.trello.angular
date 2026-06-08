@@ -22,10 +22,12 @@ import { getTitleForm } from '@app/shared/helper/form-helper';
 import { drawRoundedRect } from '@app/shared/helper/canvas.helper';
 import { ConfirmService } from '@app/shared/services/confirm.service';
 import { isListDrag, setActiveDragType } from '@app/shared/helper/drag-state.helper';
+import { AuthService } from '@app/features/home/services/auth.service';
+import { LogoutIcon } from '@app/shared/components';
 
 @Component({
   selector: 'tr-board',
-  imports: [List, RouterLink, FormsModule, ReactiveFormsModule, ListCreate, FormField],
+  imports: [List, RouterLink, FormsModule, ReactiveFormsModule, ListCreate, FormField, LogoutIcon],
   templateUrl: './board.html',
   styleUrl: './board.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,6 +39,7 @@ export class Board implements OnInit {
   private readonly boardService = inject(BoardService);
   private readonly confirmService = inject(ConfirmService);
   private readonly boardId = signal<number>(0);
+  private readonly authService = inject(AuthService);
   readonly board = this.boardService.board;
   readonly titleModel = signal({ title: '', backgroundColor: '', titleReadonly: true });
   readonly titleForm = getTitleForm(this.titleModel);
@@ -339,4 +342,8 @@ export class Board implements OnInit {
         .subscribe();
     }
   }
+
+  handleLogout = (): void => {
+    this.authService.logout();
+  };
 }

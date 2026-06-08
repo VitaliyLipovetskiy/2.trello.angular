@@ -1,0 +1,86 @@
+<div class="wrapper">
+  <div class="card">
+    <h1>Реєстрація</h1>
+    <form (submit)="handleSubmit($event)">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        [formField]="authForm.email"
+        [class.input_error]="isInvalidEmail()"
+        autocomplete="email"
+      />
+      @if (isInvalidEmail()) {
+        @for (error of authForm.email().errors(); track error) {
+          <span class="email_hint email_invalid">{{ error.message }}</span>
+        }
+      }
+
+      <label for="password">Пароль</label>
+      <div class="input_wrap">
+        <input
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          [formField]="authForm.password"
+        />
+        <button
+          type="button"
+          class="eye"
+          [attr.aria-label]="showPassword() ? 'Сховати пароль' : 'Показати пароль'"
+          (click)="showPassword.set(!showPassword())"
+        >
+          <tr-eye-icon [open]="showPassword()"/>
+        </button>
+      </div>
+      @if (authForm.password().value().length > 0) {
+        <div class="strength">
+          <div class="strength_bar">
+            <div
+              class="strength_fill"
+              [class.fill_weak]="strength().level === 'weak'"
+              [class.fill_medium]="strength().level === 'medium'"
+              [class.fill_strong]="strength().level === 'strong'"
+            ></div>
+          </div>
+          <span
+            class="strength_label"
+            [class.text_weak]="strength().level === 'weak'"
+            [class.text_medium]="strength().level === 'medium'"
+            [class.text_strong]="strength().level === 'strong'"
+          >{{ strength().label }}</span
+          >
+        </div>
+      }
+
+      <label for="confirm">Підтвердіть пароль</label>
+      <div class="input_wrap">
+        <input
+          id="confirm"
+          [type]="showConfirm() ? 'text' : 'password'"
+          [formField]="authForm.confirm"
+          [class.input_error]="passwordMismatch()"
+        />
+        <button
+          type="button"
+          class="eye"
+          [attr.aria-label]="showConfirm() ? 'Сховати пароль' : 'Показати пароль'"
+          (click)="showConfirm.set(!showConfirm())"
+        >
+          <tr-eye-icon [open]="showConfirm()"/>
+        </button>
+      </div>
+      @if (passwordMismatch()) {
+        <span class="error_hint">Паролі не збігаються</span>
+      }
+
+      @if (formError()) {
+        <span class="error_hint">{{ formError() }}</span>
+      }
+
+      <button type="submit" [disabled]="disabled()">
+        {{ submitting() ? 'Реєстрація...' : 'Зареєструватися' }}
+      </button>
+    </form>
+    <p>Вже є акаунт? <a routerLink="/signin">Увійти</a></p>
+  </div>
+</div>

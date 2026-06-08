@@ -1,5 +1,10 @@
 <div class="home">
-  <h1>Мої дошки</h1>
+  <div class="header">
+    <h1>Мої дошки</h1>
+    <button class="logout" (click)="handleLogout()" aria-label="Вийти" title="Вийти">
+      <tr-logout-icon/>
+    </button>
+  </div>
   <div class="container">
     @for (board of boards(); track board.id) {
       <a [routerLink]="['board', board.id]">

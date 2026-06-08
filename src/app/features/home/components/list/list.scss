@@ -4,12 +4,19 @@
 .list-wrapper {
   list-style: none;
   height: 100%;
+  max-width: 100%;
+
+  @include onMobile {
+    height: auto;
+    overflow: hidden;
+  }
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  width: 280px;
+  min-width: 280px;
+  max-width: 100%;
   position: relative;
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: $glass-blur;
@@ -27,6 +34,14 @@
   }
 
   @include btn__action();
+
+  @include onMobile {
+    min-width: unset;
+    width: 100%;
+    max-width: 100%;
+    margin: 5px 0;
+    box-sizing: border-box;
+  }
 }
 
 .title {
@@ -43,6 +58,7 @@
     border: none;
     color: $primary-color;
     background: transparent;
+    max-width: 100%;
   }
 
   .title-invalid {
